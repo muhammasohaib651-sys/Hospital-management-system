@@ -1,0 +1,119 @@
+#include <iostream>
+#include <string>
+using namespace std;
+int main()
+{
+	int choice = 0;
+	int choicepatientmanagement = 0;
+	do {
+		cout << "\t\t********************************************\n";
+		cout << "\t\t* HOSPITAL       MANAGEMENT         SYSTEM *\n";
+		cout << "\t\t********************************************\n";
+		cout << "\t\t*        1-Patient Management              *\n";
+		cout << "\t\t*        2-Doctor Managment                *\n";
+		cout << "\t\t*        3-Appointment system              *\n";
+		cout << "\t\t*        4-Billing system                  *\n";
+		cout << "\t\t*        5-Reports                         *\n";
+		cout << "\t\t*        6-Exit                            *\n";
+		cout << "\t\t********************************************\n";
+		cout << "                          ENTER YOUR CHOICE:";
+		cin >> choice;
+		//patient management
+		if (choice == 1)
+		{
+			int Id[100] = {};
+			string Name[100] = {};
+			int Age[100] = {};
+			string Disease[100] = {};
+			string Phone[100] = {};
+
+			int n = 0;
+			int patientcount = 0;
+			char continuationchoice1;
+			char continuationchoice2='a';
+			do {
+				cout << "\t********************************************\n";
+				cout << "\t*         PATIENT MANAGEMENT                \n";
+				cout << "\t********************************************\n";
+				cout << "\t*        1-Add patient                     *\n";
+				cout << "\t*        2-remove patient                  *\n";
+				cout << "\t*        3-search patient                  *\n";
+				cout << "\t*        4-update patient                  *\n";
+				cout << "\t*        5_exit                            *\n";
+				cout << "\t********************************************\n";
+				cout << "                          ENTER YOUR CHOICE:";
+				cin >> choicepatientmanagement;
+				int choiceaddpatient = 0;
+				if (choicepatientmanagement == 1) {
+					do
+					{
+						if (n >= 100)
+						{
+							cout << "Storage full. Maximum 100 patients allowed.\n";
+							break;
+						}
+
+						cout << "Enter the patient's ID: ";
+						cin >> Id[n];
+						cin.ignore();
+						cout << "Enter the patient's NAME: ";
+						getline(cin, Name[n]);
+						cin.ignore();
+						cout << "Enter the patient's AGE: ";
+						cin >> Age[n];
+						cin.ignore();
+						cout << "Enter the patient's DISEASE: ";
+						getline(cin, Disease[n]);
+						cin.ignore();
+						cout << "Enter the patient's PHONE NUMBER: ";
+						getline(cin, Phone[n]);
+						cin.ignore();
+						cout << "Patient added successfully\n\n";
+						n++;
+						patientcount++;
+						cout << "Do you want to add another patient? (y/n): ";
+						cin >> continuationchoice1;
+
+					} while (continuationchoice1 == 'y' || continuationchoice1 == 'Y');
+
+				}
+				
+				else if (choicepatientmanagement == 2)
+				{
+					bool idfound = 0;
+					do
+					{
+						idfound = 0;
+						cout << "Enter the patient ID to remove:";
+						int patientIDremove = 0;
+						cin >> patientIDremove;
+						for (int i = 0;i < 100; i++)
+						{
+							if (Id[i] == patientIDremove)
+							{
+								idfound = 1;
+							}
+							if (idfound == 0)
+							{
+								cout << "ID not found\n";
+								cout << "Do you want to remove another patient?(y/n)";
+								cin >> continuationchoice2;
+							}
+							else	if (idfound)
+							{
+								Id[i] = 0;
+								Age[i] = 0;
+								Name[i] = "";
+								Disease[i] = "";
+								Phone[i] = "";
+								cout << "[Patient records removed]";
+
+							}
+						}
+					} while (continuationchoice2 != 'n' || continuationchoice2 != 'N');
+				}
+			} while (choicepatientmanagement != 5);
+		}
+	} while (choice != 6);
+	return 0;
+}
